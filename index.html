@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahana Subramanian — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A2A3A;
+  --cream: #FFFFFF;
+  --gold: #6AAED6;
+  --gold2: #A8D4EE;
+  --rust: #4A90B8;
+  --sage: #2E6B9A;
+  --warm: #E0F0FA;
+  --mid: #5A7A94;
+  --pale: #F0F8FF;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.3s ease;
+  mix-blend-mode: multiply;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ── NAV ─────────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 5vw;
+  mix-blend-mode: normal;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,246,240,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196,151,61,0.15);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.06em; color: var(--ink);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--mid); text-decoration: none; transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ── HERO ────────────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10rem 5vw 6rem 8vw;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  opacity: 0; animation: slideUp 0.7s ease 0.3s forwards;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.8rem, 6.5vw, 7.5rem);
+  font-weight: 900; line-height: 0.9;
+  letter-spacing: -0.02em; color: var(--ink);
+  opacity: 0; animation: slideUp 0.8s ease 0.5s forwards;
+}
+.hero-name .italic { font-style: italic; color: var(--gold); }
+.hero-sub {
+  margin-top: 1.8rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 400; font-style: italic;
+  color: var(--mid); line-height: 1.6;
+  opacity: 0; animation: slideUp 0.8s ease 0.7s forwards;
+}
+.hero-desc {
+  margin-top: 1.5rem;
+  font-size: 0.85rem; line-height: 1.9; color: var(--mid); max-width: 400px;
+  opacity: 0; animation: slideUp 0.8s ease 0.9s forwards;
+}
+.hero-btns {
+  margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: slideUp 0.8s ease 1.1s forwards;
+}
+.btn-dark {
+  background: var(--ink); color: var(--cream);
+  padding: 0.9rem 2.2rem; font-size: 0.7rem; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none; border: none;
+  cursor: none; transition: background 0.3s, transform 0.2s;
+  display: inline-block;
+}
+.btn-dark:hover { background: var(--gold); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid var(--mid); color: var(--mid);
+  padding: 0.9rem 2.2rem; font-size: 0.7rem; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none;
+  cursor: none; transition: all 0.3s; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #B8DDF5 0%, #D6EEFA 50%, #EAF6FF 100%);
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(106,174,214,0.07) 30px, rgba(106,174,214,0.07) 31px),
+    repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(106,174,214,0.07) 30px, rgba(106,174,214,0.07) 31px);
+}
+.hero-cards {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 2px;
+  padding: 10rem 3rem 4rem;
+  opacity: 0; animation: fadeIn 1s ease 1.3s forwards;
+}
+.stat-pill {
+  width: 100%; background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(106,174,214,0.35);
+  padding: 1.2rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.3s;
+}
+.stat-pill:hover { background: rgba(255,255,255,0.75); }
+.stat-pill .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: var(--sage);
+}
+.stat-pill .label {
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--mid); text-align: right;
+}
+
+/* ── SECTIONS ────────────────────────────────────────────────────────── */
+.section { padding: 7rem 8vw; position: relative; }
+.section-alt { background: var(--pale); }
+.section-dark { background: #1A3A5C; }
+
+.section-eyebrow {
+  font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+}
+.section-dark .section-eyebrow { color: var(--gold2); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 900; line-height: 1.05; color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.section-dark .section-title { color: var(--cream); }
+.section-title em { font-style: italic; color: var(--gold); }
+
+.section-rule {
+  width: 48px; height: 3px; background: var(--gold);
+  margin: 1.2rem 0 3rem;
+}
+
+/* ── ABOUT ───────────────────────────────────────────────────────────── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: start;
+}
+.about-story p {
+  font-size: 0.92rem; line-height: 1.95; color: var(--mid);
+  margin-bottom: 1.2rem;
+}
+.about-story .pull-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 400; font-style: italic;
+  color: var(--ink); border-left: 3px solid var(--gold);
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  margin: 2rem 0;
+}
+.about-sidebar { display: flex; flex-direction: column; gap: 2.5rem; }
+
+.info-block {}
+.info-block h4 {
+  font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(196,151,61,0.25); padding-bottom: 0.5rem;
+}
+.country-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.country-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold); margin-top: 6px; flex-shrink: 0;
+}
+.country-item h5 { font-size: 0.82rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+.country-item p { font-size: 0.78rem; color: var(--mid); line-height: 1.55; }
+
+.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.lang-tag {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(196,151,61,0.25);
+  display: flex; flex-direction: column; gap: 0.1rem;
+}
+.lang-tag .lang-name { font-size: 0.78rem; font-weight: 500; color: var(--ink); }
+.lang-tag .lang-level { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--gold); }
+.lang-tag.learning { border-color: rgba(122,106,90,0.2); }
+.lang-tag.learning .lang-level { color: var(--mid); }
+
+.hobby-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hobby-chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--warm); padding: 0.5rem 1rem;
+  font-size: 0.75rem; color: var(--mid);
+}
+
+/* ── WORK ────────────────────────────────────────────────────────────── */
+.timeline { position: relative; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 120px; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(196,151,61,0.1));
+}
+.timeline-item {
+  display: grid; grid-template-columns: 120px 1fr;
+  gap: 3rem; margin-bottom: 3.5rem;
+  position: relative;
+}
+.timeline-item::before {
+  content: ''; position: absolute;
+  left: 112px; top: 8px;
+  width: 17px; height: 17px;
+  border-radius: 50%; background: var(--cream);
+  border: 2px solid var(--gold);
+  z-index: 1;
+}
+.timeline-date {
+  text-align: right; padding-top: 4px;
+  font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gold);
+  font-weight: 400; line-height: 1.4;
+}
+.timeline-content {}
+.timeline-company {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 0.3rem;
+}
+.timeline-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 0.8rem; line-height: 1.2;
+}
+.timeline-bullets { list-style: none; }
+.timeline-bullets li {
+  font-size: 0.82rem; color: var(--mid); line-height: 1.7;
+  padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem;
+}
+.timeline-bullets li::before {
+  content: '—'; position: absolute; left: 0; color: var(--gold);
+}
+.timeline-bullets strong { color: var(--ink); font-weight: 500; }
+
+.venues-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  margin-top: 3rem; background: rgba(106,174,214,0.2);
+}
+.venue-card {
+  background: var(--cream); padding: 1.5rem;
+  transition: background 0.3s;
+}
+.venue-card:hover { background: var(--warm); }
+.venue-card h4 { font-size: 0.85rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.venue-card p { font-size: 0.73rem; color: var(--mid); }
+
+/* ── SKILLS ──────────────────────────────────────────────────────────── */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(168,212,238,0.15);
+}
+.skill-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(106,174,214,0.2);
+  padding: 2.2rem 2rem; transition: background 0.3s, border-color 0.3s;
+  position: relative; overflow: hidden;
+}
+.skill-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--gold2);
+  transition: width 0.4s ease;
+}
+.skill-card:hover { background: rgba(106,174,214,0.12); border-color: rgba(106,174,214,0.4); }
+.skill-card:hover::before { width: 100%; }
+.skill-icon { font-size: 1.6rem; margin-bottom: 1rem; display: block; }
+.skill-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: #EAF6FF; margin-bottom: 0.5rem; font-weight: 700;
+}
+.skill-desc { font-size: 0.75rem; color: rgba(168,212,238,0.7); line-height: 1.65; }
+.skill-tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-tag {
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid rgba(106,174,214,0.3); color: rgba(168,212,238,0.8);
+  padding: 0.2rem 0.6rem;
+}
+
+/* ── ACHIEVEMENTS ────────────────────────────────────────────────────── */
+.achievements-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+  margin-bottom: 4rem;
+}
+.ach-card {
+  background: var(--warm); padding: 2.5rem;
+  border-left: 4px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  position: relative;
+}
+.ach-card:hover { border-left-color: var(--gold); background: var(--pale); }
+.ach-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; font-weight: 900; color: var(--gold);
+  line-height: 1; margin-bottom: 0.4rem;
+}
+.ach-number sup { font-size: 1.2rem; }
+.ach-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.8rem; }
+.ach-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+/* Certifications */
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+.cert-card {
+  border: 1px solid rgba(106,174,214,0.3); padding: 2rem 1.5rem;
+  position: relative; transition: all 0.3s; text-decoration: none; display: block;
+  background: white;
+}
+.cert-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(106,174,214,0.2); }
+.cert-ribbon {
+  position: absolute; top: 0; right: 0;
+  background: var(--gold); color: white;
+  font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+}
+.cert-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.cert-org { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.cert-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.25; }
+.cert-year { font-size: 0.72rem; color: var(--mid); }
+
+/* ── RESUME ──────────────────────────────────────────────────────────── */
+.resume-wrap {
+  display: grid; grid-template-columns: 300px 1fr; gap: 4rem;
+}
+.resume-sidebar {}
+.resume-sidebar h3 {
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold2); margin-bottom: 1rem; margin-top: 2rem;
+  border-bottom: 1px solid rgba(106,174,214,0.25); padding-bottom: 0.5rem;
+}
+.resume-sidebar h3:first-child { margin-top: 0; }
+.resume-sidebar p, .resume-sidebar a {
+  font-size: 0.78rem; color: rgba(168,212,238,0.75); line-height: 1.7;
+  text-decoration: none; display: block;
+  transition: color 0.2s;
+}
+.resume-sidebar a:hover { color: var(--gold2); }
+.resume-sidebar .r-skill {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.5rem;
+}
+.resume-sidebar .r-skill span { font-size: 0.75rem; color: rgba(168,212,238,0.7); }
+.skill-bar { height: 2px; background: rgba(168,212,238,0.15); margin-bottom: 0.8rem; position: relative; }
+.skill-bar-fill { height: 100%; background: var(--gold); }
+
+.resume-main {}
+.resume-main h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 900; color: #EAF6FF; margin-bottom: 0.2rem;
+}
+.resume-main .tagline {
+  font-size: 0.82rem; color: rgba(168,212,238,0.5); margin-bottom: 2.5rem;
+  letter-spacing: 0.08em;
+}
+.resume-section-title {
+  font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold2); margin-bottom: 1.2rem; margin-top: 2.5rem;
+  border-bottom: 1px solid rgba(106,174,214,0.2); padding-bottom: 0.5rem;
+}
+.resume-section-title:first-of-type { margin-top: 0; }
+.r-exp-item { margin-bottom: 1.8rem; }
+.r-exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.3rem; }
+.r-exp-role { font-size: 0.88rem; font-weight: 500; color: #EAF6FF; }
+.r-exp-date { font-size: 0.68rem; color: var(--gold); white-space: nowrap; margin-left: 1rem; }
+.r-exp-company { font-size: 0.72rem; color: rgba(168,212,238,0.5); margin-bottom: 0.6rem; }
+.r-bullets { list-style: none; }
+.r-bullets li {
+  font-size: 0.75rem; color: rgba(168,212,238,0.6); line-height: 1.6;
+  padding-left: 1rem; position: relative; margin-bottom: 0.2rem;
+}
+.r-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--gold); }
+.r-summary { font-size: 0.8rem; color: rgba(168,212,238,0.65); line-height: 1.8; margin-bottom: 2rem; }
+
+/* ── CONTACT ─────────────────────────────────────────────────────────── */
+#contact { background: #1A3A5C; padding: 8rem 8vw; text-align: center; }
+#contact .section-eyebrow { color: var(--gold2); }
+#contact .section-title { color: #EAF6FF; }
+.contact-sub { font-size: 0.88rem; color: rgba(168,212,238,0.55); margin-top: 1rem; margin-bottom: 4rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(106,174,214,0.15); max-width: 800px; margin: 0 auto 4rem; }
+.contact-cell {
+  background: rgba(255,255,255,0.03); padding: 2.5rem 1.5rem; text-align: center;
+  transition: background 0.3s; text-decoration: none; display: block;
+}
+.contact-cell:hover { background: rgba(106,174,214,0.12); }
+.contact-cell-icon { font-size: 1.4rem; margin-bottom: 0.8rem; display: block; }
+.contact-cell-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.contact-cell-val { font-size: 0.78rem; color: rgba(168,212,238,0.65); }
+
+footer {
+  background: #1A3A5C; border-top: 1px solid rgba(106,174,214,0.1);
+  padding: 1.5rem 8vw; display: flex; justify-content: space-between; align-items: center;
+}
+.footer-name { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: rgba(168,212,238,0.3); }
+.footer-note { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(168,212,238,0.2); }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+  nav { padding: 1.2rem 5vw; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 260px; }
+  .hero-left { padding: 7rem 5vw 3rem; }
+  .about-grid, .resume-wrap { grid-template-columns: 1fr; }
+  .skills-grid, .venues-grid, .achievements-grid, .certs-grid, .contact-grid { grid-template-columns: 1fr; }
+  .timeline::before { left: 0; }
+  .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .timeline-item::before { left: -8px; }
+  .timeline-date { text-align: left; padding-left: 1.2rem; }
+  .section { padding: 5rem 5vw; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">S. Subramanian</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Finance · Operations · Fintech · Nottingham, UK</p>
+    <h1 class="hero-name">Sahana<br><span class="italic">Subramanian</span></h1>
+    <p class="hero-sub">Three countries. One journey. Endless curiosity.</p>
+    <p class="hero-desc">Finance & Operations professional, MSc graduate, multilingual storyteller, and someone who said yes to a Kitchen Porter role when everyone said don't — and never looked back.</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-dark">Discover My Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-cards">
+      <div class="stat-pill"><span class="num">3<sup>+</sup></span><span class="label">Years in Finance<br>& Operations</span></div>
+      <div class="stat-pill"><span class="num">£250k<sup>+</sup></span><span class="label">Revenue Tracked<br>per Matchday Event</span></div>
+      <div class="stat-pill"><span class="num">15<sup>%</sup></span><span class="label">Stock Waste<br>Reduction Achieved</span></div>
+      <div class="stat-pill"><span class="num">40<sup>+</sup></span><span class="label">Staff Payroll<br>Managed per Event</span></div>
+      <div class="stat-pill"><span class="num">6</span><span class="label">Venues Across<br>UK Sports & Events</span></div>
+      <div class="stat-pill"><span class="num">3</span><span class="label">Languages<br>Fluently Spoken</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="reveal">
+    <p class="section-eyebrow">Who I Am</p>
+    <h2 class="section-title">About <em>Me</em></h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-story reveal">
+      <p>I was born in Ras Al Khaimah, UAE — far from the glittering skyline the world imagines when it hears "Emirates." My family was lower-middle-class, and opportunities were earned, never handed. I am the <strong>first graduate in my family</strong>, and that sits close to my heart every single day.</p>
+      <div class="pull-quote">"I believe the most interesting version of your life is always one yes away."</div>
+      <p>My life has unfolded across three chapters: childhood in the UAE shaped my resilience, teenage years in India grounded me in culture and discipline, and arriving in the UK as a scholarship student handed me something unexpected — freedom.</p>
+      <p>I came to Nottingham budgeted for exactly one year. But the city, its seasons, its people, and a football club that became family had other plans. I never left. And I am endlessly grateful that I didn't.</p>
+      <p>I started at Nottingham Forest as a Kitchen Porter — a role everyone advised against. It turned out to be the most rewarding decision of my career. In that kitchen I found community, craftsmanship, and a work ethic I carry everywhere. Within a year and a half, I had progressed to Hospitality Manager. When the bar needed a volunteer one matchday, I raised my hand — and that curiosity eventually turned into a Kiosk Supervisor role. Every single step started with saying yes.</p>
+      <p>I am also a natural trainer and connector of people. My manager often says I break the ice instinctively — I adjust to whoever I'm with, and I find genuine joy in watching people grow in confidence under mentorship.</p>
+    </div>
+
+    <div class="about-sidebar reveal reveal-delay-2">
+      <div class="info-block">
+        <h4>🌍 Countries I've Called Home</h4>
+        <div class="country-item">
+          <div class="country-dot"></div>
+          <div>
+            <h5>UAE — Ras Al Khaimah</h5>
+            <p>Born here. Childhood shaped by warmth, family values, and learning to find joy without privilege.</p>
+          </div>
+        </div>
+        <div class="country-item">
+          <div class="country-dot"></div>
+          <div>
+            <h5>India — Tamil Nadu</h5>
+            <p>Teenage years & higher education. First-class BCom graduate. First in my family to earn a university degree.</p>
+          </div>
+        </div>
+        <div class="country-item">
+          <div class="country-dot"></div>
+          <div>
+            <h5>United Kingdom — Nottingham</h5>
+            <p>Adult life, MSc, career, and a found family. Embraced every season — especially the rain.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h4>🗣️ Languages</h4>
+        <div class="lang-grid">
+          <div class="lang-tag"><span class="lang-name">English</span><span class="lang-level">✦ Fluent</span></div>
+          <div class="lang-tag"><span class="lang-name">Hindi</span><span class="lang-level">✦ Native</span></div>
+          <div class="lang-tag"><span class="lang-name">Tamil</span><span class="lang-level">✦ Native</span></div>
+          <div class="lang-tag learning"><span class="lang-name">German</span><span class="lang-level">A2 — Learning</span></div>
+          <div class="lang-tag learning"><span class="lang-name">Japanese</span><span class="lang-level">N5 — Learning</span></div>
+          <div class="lang-tag learning"><span class="lang-name">Arabic</span><span class="lang-level">Basic Spoken</span></div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h4>🎨 Hobbies & Interests</h4>
+        <div class="hobby-row">
+          <div class="hobby-chip">🎨 Painting</div>
+          <div class="hobby-chip">✏️ Sketching</div>
+          <div class="hobby-chip">📚 Reading</div>
+          <div class="hobby-chip">✈️ Solo Travel</div>
+          <div class="hobby-chip">⚽ Football</div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--mid);margin-top:1rem;line-height:1.65;">30 books in 30 days — full novels. Reading is my escape and my way of collecting mentors. Every book is a conversation with someone wiser.</p>
+        <p style="font-size:0.78rem;color:var(--mid);margin-top:0.8rem;line-height:1.65;">My paintings have been <strong style="color:var(--ink)">sold and exhibited at art galleries</strong> — creativity is not just a hobby but a practice I take seriously. Painting and sketching train the eye to notice what others miss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ═════════════════════════════════════════════════════════════════ -->
+<section id="work" class="section section-alt">
+  <div class="reveal">
+    <p class="section-eyebrow">Career Journey</p>
+    <h2 class="section-title">Work & <em>Experience</em></h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Jun 2025<br>Present</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Sodexo · Nottingham Forest Football Club · Nottingham, UK</div>
+        <div class="timeline-role">Operations Supervisor — Finance & Controls</div>
+        <ul class="timeline-bullets">
+          <li>Delivered monthly stock takes and variance reports across <strong>10+ kiosks</strong> to support matchday cost control.</li>
+          <li>Tracked inventory trends and cut stock wastage by <strong>12–15%</strong> through better demand forecasting.</li>
+          <li>Supported rota planning and payroll accuracy checks for <strong>40–45 staff</strong> per event.</li>
+          <li>Maintained audit-ready documentation for high-value stock movements and compliance reviews applying <strong>GAAP & IFRS</strong> principles; supported <strong>3 audit reports</strong>.</li>
+          <li>Conducted <strong>staff interviews and induction sessions</strong> — unique position bridging front-of-house and back-of-house operations having worked full-time in both logistics and matchdays.</li>
+          <li>Acted as a direct channel between customers and management — relaying real-time customer feedback to decision-makers rather than waiting for formal complaints cycles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Aug 2024<br>Jun 2025</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Sodexo · Nottingham Forest Football Club · Nottingham, UK</div>
+        <div class="timeline-role">Team Leader — Bar & Kiosk Operations</div>
+        <ul class="timeline-bullets">
+          <li>Led retail and hospitality bar teams across multiple kiosks on matchdays; supervised daily operations and staff performance.</li>
+          <li>Trained and onboarded new team members; known as the go-to person for instilling confidence in new starters.</li>
+          <li>Coordinated between management and front-line staff, ensuring smooth communication in both directions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Jun 2024<br>Dec 2025</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Jockey Club · Nottingham Racecourse & Market Rasen, Lincolnshire</div>
+        <div class="timeline-role">Hospitality Manager — Stable Canteen</div>
+        <ul class="timeline-bullets">
+          <li>Managed hospitality operations across <strong>two racecourse venues</strong> simultaneously.</li>
+          <li>Workforce scheduling and task allocation for <strong>20–30 staff</strong> across multiple race events.</li>
+          <li>Oversaw operational reporting, audit documentation, and quality standards for the Stable Canteen.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Aug 2024<br>Present</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Sodexo · Nottingham Forest Football Club</div>
+        <div class="timeline-role">Logistics Team Member — Reporting & Reconciliation</div>
+        <ul class="timeline-bullets">
+          <li>Coordinated matchday stock for events generating <strong>£250k+ revenue</strong> with accurate tracking.</li>
+          <li>Monitored consumption trends to improve forecasting and reduce last-minute shortages.</li>
+          <li>Assisted with daily and event-level stock reconciliation for clean, reliable reporting.</li>
+          <li>Working full-time in logistics while also covering matchdays gave a rare end-to-end view of operations — knowledge later used to conduct effective interviews and inductions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">May 2024<br>Jan 2024</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Sodexo · Nottingham Forest Football Club</div>
+        <div class="timeline-role">Bar Staff & Kiosk Pourer — Retail & Hospitality</div>
+        <ul class="timeline-bullets">
+          <li>Volunteered as bar pourer when staff were short — fascination with the craft turned into a full bar staff role across retail and hospitality sectors of the stadium.</li>
+          <li>Developed expertise in high-volume drink service across both retail kiosks and premium hospitality areas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Aug 2023<br>May 2024</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Sodexo · Nottingham Forest Football Club</div>
+        <div class="timeline-role">Kitchen Porter & Catering Assistant</div>
+        <ul class="timeline-bullets">
+          <li>The role that started everything — took the job when everyone advised against it, and found it the <strong>most rewarding experience</strong> of my career.</li>
+          <li>Mastered back-kitchen techniques, food safety protocols, and high-volume catering workflows — skills brought into personal life and future roles.</li>
+          <li>Progressed rapidly to Catering Assistant by actively supporting the head chef and building trusted relationships in the kitchen team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Aug 2023<br>Dec 2023</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Whittard of Chelsea</div>
+        <div class="timeline-role">Seasonal Sales Advisor</div>
+        <ul class="timeline-bullets">
+          <li>Matched customers to coffee and tea products through consultative, product-led selling.</li>
+          <li><strong>Highest individual sales in-store on two separate occasions</strong>, each valued over £540.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Feb 2020<br>Aug 2022</div>
+      <div class="timeline-content">
+        <div class="timeline-company">PSGRKC · Coimbatore, India</div>
+        <div class="timeline-role">Customer Operations & Process Support</div>
+        <ul class="timeline-bullets">
+          <li>Handled <strong>50+ daily queries</strong>; reduced repeat tickets by <strong>30%</strong> through accurate resolution.</li>
+          <li>Created process documentation cutting onboarding time by <strong>~25%</strong>; delivered 8 internal training sessions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Dec 2018<br>Feb 2019</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Coimbatore Capital Limited · India</div>
+        <div class="timeline-role">Securities Market Analyst — Internship</div>
+        <ul class="timeline-bullets">
+          <li>SEBI-compliant securities analysis and reporting — supported <strong>3 audit reports</strong> with zero findings; applied GAAP & IFRS frameworks.</li>
+          <li>Executed a <strong>real-time stock market purchase</strong> — invested $200, returned $402 within one week through active market monitoring and timely decision-making.</li>
+          <li>Contributed to <strong>~20% growth</strong> in client portfolio value through market analysis.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Additional Venues -->
+  <div class="reveal" style="margin-top:4rem;">
+    <p class="section-eyebrow">Additional Venues</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem;">Across UK Sports & Events</h3>
+    <p style="font-size:0.82rem;color:var(--mid);margin-bottom:0;">Shifts and contracts taken across prestigious venues, always driven by curiosity and a desire to grow.</p>
+  </div>
+  <div class="venues-grid reveal">
+    <div class="venue-card"><h4>Aston Villa FC</h4><p>Bartender — Executive Suite, William McGregor's</p></div>
+    <div class="venue-card"><h4>Leicester Tigers RFC</h4><p>Kiosk Bar Staff & Pourer — matchday service</p></div>
+    <div class="venue-card"><h4>Nottingham Racecourse</h4><p>Stable Canteen Manager — full canteen operations</p></div>
+    <div class="venue-card"><h4>Notts County FC</h4><p>Part-time Kiosk Staff — event-day hospitality</p></div>
+    <div class="venue-card"><h4>Uttoxeter Golf Club</h4><p>Bartender — hospitality bar for golf events</p></div>
+    <div class="venue-card"><h4>Market Rasen Racecourse</h4><p>Stable Canteen Supervisor — audit reporting & operations</p></div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ════════════════════════════════════════════════════════════════ -->
+<section id="skills" class="section section-dark">
+  <div class="reveal">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">Skills & <em>Expertise</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">📊</span>
+      <div class="skill-name">Financial Reporting</div>
+      <div class="skill-desc">Monthly variance reports, stock takes, and audit-ready documentation across multi-kiosk environments.</div>
+      <div class="skill-tags"><span class="skill-tag">Variance Analysis</span><span class="skill-tag">Cost Control</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🔄</span>
+      <div class="skill-name">Stock Reconciliation</div>
+      <div class="skill-desc">Event-level and daily stock tracking for high-volume hospitality — 10+ kiosks, zero reporting gaps.</div>
+      <div class="skill-tags"><span class="skill-tag">Inventory</span><span class="skill-tag">Forecasting</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">👥</span>
+      <div class="skill-name">Team Leadership</div>
+      <div class="skill-desc">Trained managers, supervisors, and new staff. Natural mentor who breaks the ice and builds confidence.</div>
+      <div class="skill-tags"><span class="skill-tag">Mentoring</span><span class="skill-tag">Onboarding</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">💷</span>
+      <div class="skill-name">Payroll & Labour</div>
+      <div class="skill-desc">Accuracy checks for 40–45 staff per event; rota planning and labour budget compliance.</div>
+      <div class="skill-tags"><span class="skill-tag">Payroll Checks</span><span class="skill-tag">Scheduling</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🧮</span>
+      <div class="skill-name">Advanced Excel</div>
+      <div class="skill-desc">Risk & return modelling, dashboards, scenario analysis, forecasting workbooks, and data reconciliation.</div>
+      <div class="skill-tags"><span class="skill-tag">Modelling</span><span class="skill-tag">Dashboards</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">🏟️</span>
+      <div class="skill-name">Hospitality Ops</div>
+      <div class="skill-desc">End-to-end event hospitality from kitchen to bar to management — across 6+ major UK venues.</div>
+      <div class="skill-tags"><span class="skill-tag">Events</span><span class="skill-tag">Multi-site</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📈</span>
+      <div class="skill-name">Demand Forecasting</div>
+      <div class="skill-desc">Data-driven stock planning to cut waste by 12–15% and eliminate last-minute supply gaps.</div>
+      <div class="skill-tags"><span class="skill-tag">Analytics</span><span class="skill-tag">Planning</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-name">Multilingual Communication</div>
+      <div class="skill-desc">Fluent in English, Hindi, Tamil. Learning German, Japanese & Arabic. Natural cross-cultural connector.</div>
+      <div class="skill-tags"><span class="skill-tag">3 Languages</span><span class="skill-tag">Cultural IQ</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">🎯</span>
+      <div class="skill-name">Sales & Customer Service</div>
+      <div class="skill-desc">Highest store sales at Whittard of Chelsea twice over — consultative, people-first approach.</div>
+      <div class="skill-tags"><span class="skill-tag">Sales</span><span class="skill-tag">Relationship</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🗄️</span>
+      <div class="skill-name">SQL — Currently Learning</div>
+      <div class="skill-desc">Actively developing SQL skills for data querying, financial reporting automation, and database analysis — directly applicable to Finance Ops and Fintech roles.</div>
+      <div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">Data Querying</span><span class="skill-tag">In Progress</span></div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🤖</span>
+      <div class="skill-name">AI in the Workplace</div>
+      <div class="skill-desc">Certified in practical AI application for workplace productivity — using AI tools to streamline reporting, automate tasks, and enhance financial analysis workflows.</div>
+      <div class="skill-tags"><span class="skill-tag">AI Tools</span><span class="skill-tag">Automation</span><span class="skill-tag">Certified</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS ══════════════════════════════════════════════════════════ -->
+<section id="achievements" class="section">
+  <div class="reveal">
+    <p class="section-eyebrow">Highlights</p>
+    <h2 class="section-title">Key <em>Achievements</em></h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="achievements-grid">
+    <div class="ach-card reveal">
+      <div class="ach-number">15<sup>%</sup></div>
+      <div class="ach-label">Stock Waste Reduction</div>
+      <div class="ach-desc">Reduced matchday stock wastage by 12–15% across 10+ kiosks at Nottingham Forest through better inventory tracking and demand forecasting.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <div class="ach-number">£250k<sup>+</sup></div>
+      <div class="ach-label">Revenue Events Managed</div>
+      <div class="ach-desc">Coordinated logistics and reconciliation for matchday events generating over £250,000 in revenue — with accurate, audit-ready records.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <div class="ach-number">$402</div>
+      <div class="ach-label">Real-Time Stock Return</div>
+      <div class="ach-desc">Executed a live market trade during internship — invested $200, returned $402 within one week through active monitoring and timely decision-making. Applied GAAP & IFRS frameworks.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-3">
+      <div class="ach-number">2×</div>
+      <div class="ach-label">Top Store Sales — Whittard</div>
+      <div class="ach-desc">Achieved highest individual sales in-store on two separate occasions (£540+ each) at Whittard of Chelsea through expert product matching.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-number">3</div>
+      <div class="ach-label">Audit Reports Supported</div>
+      <div class="ach-desc">Supported 3 formal audit reports across finance and operations roles — applying GAAP & IFRS principles with zero adverse findings in all cases.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <div class="ach-number">1<sup>st</sup></div>
+      <div class="ach-label">First Graduate in My Family</div>
+      <div class="ach-desc">First-generation university graduate — BCom First Class with Distinction (India) and MSc Finance & Investment(University of Nottingham).</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <div class="ach-number">🎨</div>
+      <div class="ach-label">Art Gallery Exhibitions & Sales</div>
+      <div class="ach-desc">Paintings sold and presented at art galleries — a creative practice taken seriously alongside a professional career in finance and operations.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-3">
+      <div class="ach-number">30<sup>%</sup></div>
+      <div class="ach-label">Repeat Ticket Reduction</div>
+      <div class="ach-desc">Reduced repeat support tickets by 30% at PSGRKC through accurate first-touch resolution and streamlined process documentation.</div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top:5rem;" class="reveal">
+    <p class="section-eyebrow">Credentials</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;">Certifications & <em style="color:var(--gold);font-style:italic;">Qualifications</em></h3>
+    <div class="section-rule"></div>
+  </div>
+  <div class="certs-grid">
+    <a href="https://www.amplifyme.com" target="_blank" class="cert-card reveal">
+      <span class="cert-ribbon">Certified</span>
+      <span class="cert-icon">🏆</span>
+      <div class="cert-org">AmplifyME</div>
+      <div class="cert-name">Applied Finance & Trading Simulation Diploma</div>
+      <div class="cert-year">2023 · Analysed live market data; improved reporting accuracy ~25%; modelled 12% risk reduction</div>
+    </a>
+    <a href="https://www.theirm.org" target="_blank" class="cert-card reveal reveal-delay-1">
+      <span class="cert-ribbon">Certified</span>
+      <span class="cert-icon">🛡️</span>
+      <div class="cert-org">IRM — Institute of Risk Management</div>
+      <div class="cert-name">Enterprise Risk Management Level 1</div>
+      <div class="cert-year">Professional certification in identifying, assessing, and managing enterprise risk</div>
+    </a>
+    <a href="https://www.icmai.in" target="_blank" class="cert-card reveal reveal-delay-2">
+      <span class="cert-ribbon">Certified</span>
+      <span class="cert-icon">📐</span>
+      <div class="cert-org">ICMAI — Institute of Cost Accountants</div>
+      <div class="cert-name">Cost & Management Accounting — Foundation</div>
+      <div class="cert-year">Foundation-level professional qualification in cost and management accounting</div>
+    </a>
+    <div class="cert-card reveal">
+      <span class="cert-ribbon" style="background:#1D7A6E;">In Progress</span>
+      <span class="cert-icon">🗄️</span>
+      <div class="cert-org">SQL — Data & Reporting</div>
+      <div class="cert-name">SQL for Data Analysis & Financial Reporting</div>
+      <div class="cert-year">Currently learning — data querying, joins, aggregations and reporting automation directly applicable to Finance Ops roles</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <span class="cert-ribbon" style="background:#2E5DAD;">Certified</span>
+      <span class="cert-icon">🤖</span>
+      <div class="cert-org">AI in the Workplace</div>
+      <div class="cert-name">Applied AI for Workplace Productivity</div>
+      <div class="cert-year">Certified in practical AI tools and automation — applied to financial reporting, data analysis, and operational workflows</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <p class="section-eyebrow">Get in Touch</p>
+  <h2 class="section-title">Let's <em>Connect</em></h2>
+  <p class="contact-sub">Open to Finance Operations, Finance Analyst, Finance Assistant and Senior Hospitality roles across the UK.</p>
+  <div class="contact-grid">
+    <a href="/cdn-cgi/l/email-protection#d2a1b3bab3bcb3a1a7b0a0b3bfb3bcbbb3bce3e692b5bfb3bbbefcb1bdbf" class="contact-cell">
+      <span class="contact-cell-icon">✉</span>
+      <div class="contact-cell-label">Email</div>
+      <div class="contact-cell-val"><span class="__cf_email__" data-cfemail="89fae8e1e8e7e8fafcebfbe8e4e8e7e0e8e7b8bdc9eee4e8e0e5a7eae6e4">[email&#160;protected]</span></div>
+    </a>
+    <a href="tel:+447432103559" class="contact-cell">
+      <span class="contact-cell-icon">📞</span>
+      <div class="contact-cell-label">Phone</div>
+      <div class="contact-cell-val">+44 7432 103559</div>
+    </a>
+    <a href="https://www.linkedin.com/in/sahanasubramanian14/" target="_blank" class="contact-cell">
+      <span class="contact-cell-icon">🔗</span>
+      <div class="contact-cell-label">LinkedIn</div>
+      <div class="contact-cell-val">sahanasubramanian14</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Sahana Subramanian</div>
+  <div class="footer-note">Finance · Operations · Fintech · Nottingham, UK</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx - 5 + 'px'; cursor.style.top = my - 5 + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
